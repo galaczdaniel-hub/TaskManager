@@ -29,10 +29,10 @@ jobs:
         run: dotnet test TaskManager.sln --no-build --configuration Release --verbosity normal
 
       - name: Alkalmazás kiadása (Publish)
-        run: dotnet publish TaskManager.Web\TaskManager.Web.csproj --no-build --configuration Release --output .\publish
+        run: dotnet publish TaskManager.Web/TaskManager.Web.csproj --no-build --configuration Release --output ./publish
 
       - name: Kiadott artifact feltöltése
         uses: actions/upload-artifact@v4
         with:
           name: taskmanager-publish
-          path: .\publish
+          path: ./publish
