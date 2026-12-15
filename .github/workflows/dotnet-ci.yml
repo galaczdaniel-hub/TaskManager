@@ -1,4 +1,4 @@
-﻿name: .NET CI Pipeline
+﻿name: .NET CI/CD Pipeline
 
 on:
   push:
@@ -27,3 +27,12 @@ jobs:
 
       - name: Egységtesztek futtatása (xUnit Test)
         run: dotnet test TaskManager.sln --no-build --configuration Release --verbosity normal
+
+      - name: Alkalmazás kiadása (Publish)
+        run: dotnet publish TaskManager.Web\TaskManager.Web.csproj --no-build --configuration Release --output .\publish
+
+      - name: Kiadott artifact feltöltése
+        uses: actions/upload-artifact@v4
+        with:
+          name: taskmanager-publish
+          path: .\publish
